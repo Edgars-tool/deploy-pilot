@@ -1,0 +1,28 @@
+// PM2 ecosystem.config.js — cluster 模式 + 健康檢查
+module.exports = {
+  apps: [{
+    name: process.env.APP_NAME || 'my-app',
+    script: 'dist/index.js',
+    instances: process.env.PM2_INSTANCES || 'max',
+    exec_mode: 'cluster',
+    env: {
+      NODE_ENV: 'production',
+      PORT: process.env.PORT || 3000
+    },
+    env_production: {
+      NODE_ENV: 'production',
+      PORT: process.env.PORT || 3000
+    },
+    error_file: './logs/pm2-error.log',
+    out_file: './logs/pm2-out.log',
+    log_file: './logs/pm2-combined.log',
+    time: true,
+    max_memory_restart: '500M',
+    node_args: '--max-old-space-size=512',
+    watch: false,
+    ignore_watch: ['node_modules', 'logs', '.git'],
+    kill_timeout: 5000,
+    wait_ready: true,
+    listen_timeout: 10000
+  }]
+};
