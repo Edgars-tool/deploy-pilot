@@ -12,7 +12,7 @@
 
 `deploy-pilot` 是一個部署自動化技能，把三種常見部署模式（Docker Compose / PM2 / systemd）的偵測、配置、部署、健康檢查、回滾流程，整合成一份 SKILL.md + 一支 bash CLI。
 
-**Compose-first 原則**：未指定模式時一律走 Compose 路徑。PM2 / systemd 必須以 `--mode pm2` 或 `--mode systemd` 顯式啟用。
+**Compose-first 原則**：未指定模式時一律走 Compose 路徑。PM2 / systemd 必須以位置參數 `deploy pm2` 或 `deploy systemd` 顯式啟用。
 
 ## 快速開始
 

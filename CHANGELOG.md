@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Restructured to **Compose-first**: main path is `detect → compose → healthcheck → rollback`
-- PM2 / systemd downgraded to "advanced modes" (require explicit `--mode pm2` / `--mode systemd`)
+- PM2 / systemd downgraded to "advanced modes" (require explicit positional mode, e.g. `deploy pm2` / `deploy systemd`)
 - Trimmed from 593 → ~520 lines by removing duplicated examples
 - Health check now combines HTTP probe + mode-specific status check
 - `cleanup_old_backups()` uses `BACKUP_KEEP` (default 5) instead of unbounded growth
