@@ -31,7 +31,7 @@ detect ──► compose ──► healthcheck ──► (ok) ✅
 | 🏥 health | `health_check` | HTTP + 容器狀態 |
 | 🔄 rollback | `rollback` | 還原最近一個快照 |
 
-> **Compose-first 原則**：未指定模式時一律走 Compose 路徑。PM2 / systemd 必須以 `--mode pm2` 或 `--mode systemd` 顯式啟用。
+> **Compose-first 原則**：未指定模式時一律走 Compose 路徑。PM2 / systemd 必須以位置參數 `deploy pm2` 或 `deploy systemd` 顯式啟用。
 
 ---
 
@@ -519,5 +519,5 @@ args:
 
 ## 版本歷史
 
-- **v1.1.0** (2026-06-19): Compose-first 重構、YAML frontmatter、快照輪轉（保留 5）、systemd 優雅退場、修正 `*.service` glob bug、精簡至 ~420 行
+- **v1.1.0** (2026-06-19): Compose-first 重構、YAML frontmatter、快照輪轉（保留 5）、systemd 優雅退場、修正 `*.service` glob bug、精簡至 ~520 行
 - **v1.0.0** (2026-06-18): 初始版本，Docker/PM2/systemd 三模式部署、健康檢查、回滾
