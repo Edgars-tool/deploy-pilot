@@ -191,7 +191,7 @@ health_check() {
 
 check_http_health() {
     if command -v curl &>/dev/null; then
-        curl -sf "http://localhost:${PORT}${HEALTH_ENDPOINT}" >/dev/null
+        curl -sf --max-time "$HEALTH_CHECK_INTERVAL" "http://localhost:${PORT}${HEALTH_ENDPOINT}" >/dev/null
     elif command -v wget &>/dev/null; then
         wget -q --spider "http://localhost:${PORT}${HEALTH_ENDPOINT}"
     else
