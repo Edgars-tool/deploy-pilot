@@ -33,6 +33,13 @@
 ./scripts/deploy-pilot.sh rollback
 ```
 
+## 冒煙測試
+在不改動系統的前提下，執行冒煙測試腳本即可確認 CLI 可正常運作：
+```bash
+./examples/smoke-detect.sh
+```
+它只呼叫唯讀的 `detect` 子命令（不產生配置、不部署、不建立快照），印出環境偵測結果並以 exit code 0 代表通過。
+
 ## 倉儲結構
 
 ```
@@ -43,6 +50,8 @@ deploy-pilot/
 ├── LICENSE                 # MIT
 ├── scripts/
 │   └── deploy-pilot.sh     # 可執行 CLI（從 SKILL.md 抽出的 bash 函式）
+├── examples/
+│   └── smoke-detect.sh     # 冒煙測試：唯讀執行 detect
 ├── templates/              # 部署配置範本
 │   ├── Dockerfile.template
 │   ├── docker-compose.yml.template
